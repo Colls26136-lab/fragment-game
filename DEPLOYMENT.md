@@ -13,6 +13,8 @@ The root `render.yaml` defines one web service that builds the frontend and serv
 alongside the Express API. In Render, create a Blueprint from the GitHub repository
 and apply the `fragment-game` service. Render supplies `PORT` and
 `RENDER_EXTERNAL_URL`; the latter is used as the production client origin.
+The build command installs development dependencies explicitly because Vite is
+required to create the production frontend bundle.
 
 The free plan may spin down after inactivity, so the first request after a quiet
 period can take longer.
