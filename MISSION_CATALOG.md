@@ -1,0 +1,28 @@
+# FRAGMENT — Catalogue des missions
+
+Le masterplan définit 14 univers. L’aperçu local propose actuellement **14 jeux et 45 variantes Solo** pour une personne en mode invité. Les jeux disponibles prennent en charge l’anglais, le français et le japonais, et utilisent les thèmes Neutral Friendly et Cinematic Dark. Les intitulés de difficulté sont éditoriaux et les durées restent à mesurer avec des joueurs.
+
+| Univers et identifiant | Famille | Variantes locales et difficulté affichée | Mécanique et illustration | Validation |
+|---|---|---|---|---|
+| **Le verrou du laboratoire** · `lab-lock` | Résoudre | 4 · Réflexion | Carnet à inspecter, trois molettes, ouverture du coffret et découverte de Hex. Illustration dédiée. | Quatre combinaisons vérifiées dans Chrome. Tests d’unicité et parcours au clavier. |
+| **La bibliothèque de minuit** · `midnight-library` | Enquêter | 4 · Démarrage | Trois enquêtes en rayonnage et une enquête sur plan, avec lieux à écarter et indices à marquer. Illustration dédiée. | Réponses testées côté serveur. Le test du plan vérifie que les témoignages désignent un seul lieu. |
+| **Le jardin des signaux** · `signal-garden` | Connecter | 3 · Démarrage | Décodeur alphabétique et deux transmissions morse à capter sur le récepteur. Illustration dédiée. | Les tests recoupent les deux signaux avec la table morse fournie dans chaque langue. |
+| **Perdu dans la traduction** · `lost-in-translation` | Enquêter | 3 · Démarrage | Deux morceaux du billet à rapprocher du lexique, puis langue à identifier. Illustration dédiée. | Le serveur vérifie les deux mots et la langue. Tests sur les propositions compatibles et incompatibles. |
+| **Club de compilation** · `compile-club` | Résoudre | 4 · Réflexion | Instructions à ordonner et à exécuter pas à pas, avec affichage du registre. Illustration dédiée. | Les tests vérifient l’ordre des opérations et l’unicité de la réparation. |
+| **Le parcours du musée** · `museum-route` | Construire | 3 · Réflexion | Expositions à déplacer sur un itinéraire et à valider dans leur ordre complet. Illustration dédiée. | Les tests rejettent les mauvais parcours, y compris quand la deuxième exposition est correcte. |
+| **Connexion perdue** · `connection-lost` | Connecter | 3 · Exploration et réflexion | Tuiles orientables et continuité du circuit de la source aux terminaux. Illustration dédiée. | Tests sur l’alignement des ports, les circuits bouclés, les récepteurs isolés et les solutions des trois variantes. |
+| **Le temps brisé** · `chronos` | Résoudre | 3 · Exploration et réflexion | Événements à ordonner en croisant les journaux de terrain. Illustration dédiée. | Les tests énumèrent les chronologies possibles et acceptent les deux ordres compatibles pour le journal d’expédition. |
+| **Le dossier de l’imposteur** · `impostor-file` | Enquêter | 3 · Exploration et réflexion | Recouper des témoignages avec des pièces vérifiées. Illustration dédiée. | Le serveur vérifie le lien entre l’affirmation et la preuve. Les trois enquêtes passent dans Chrome. |
+| **Le chemin de la lumière** · `prism` | Connecter | 3 · Exploration et réflexion | Orienter les miroirs, contourner les obstacles et allumer les cristaux. Illustration dédiée. | Tracé borné, boucles et positions alternatives vérifiés. Trois résolutions dans Chrome. |
+| **Les îles séparées** · `islands` | Construire | 3 · Exploration et réflexion | Construire et enlever des ponts sur une carte avec un budget. Illustration dédiée. | Les réseaux possibles ont été énumérés. Le remboursement et les trois variantes passent dans Chrome. |
+| **La mélodie disparue** · `echo` | Connecter | 3 · Exploration et réflexion | Rejouer et reconstruire un enregistrement avec des formes, des durées et un retour sonore optionnel. Illustration dédiée. | Trois variantes résolues sans son dans Chrome. Lecture, reprise et libération de l’audio vérifiées. |
+| **La géométrie impossible** · `shift` | Construire | 3 · Exploration et réflexion | Pivoter et placer des pièces dans une silhouette, avec annulation. Illustration dédiée. | Couverture, collision, équivalence des pièces et trois résolutions Chrome vérifiées. |
+| **La ville en équilibre** · `equilibrium` | Construire | 3 · Exploration et réflexion | Équiper une ville et suivre budget, services et environnement. Illustration dédiée. | Les stratégies compatibles sont acceptées. Budget, effets négatifs et trois scénarios vérifiés dans Chrome. |
+
+## Rejouer et reprendre
+
+Une résolution ouvre l’explication et propose la variante suivante. Après la dernière édition, le cycle reprend la première. L’identifiant du jeu et l’édition restent stables pendant les changements de langue et d’apparence. La copie de travail de l’onglet conserve ces références et l’état courant pendant un rechargement. Express associe chaque édition à une version de contenu et valide les réponses ou les propositions du plateau. La progression invitée est locale et ne rapporte pas d’XP. [Règles d’édition et validation](./server/variants.js) · [Copie de travail Solo](./src/solo-draft.js)
+
+## Couverture et jalons
+
+Chaque univers a au moins trois variantes. Le Verrou, la Bibliothèque et le Club de compilation en ont quatre. Les niveaux avancés et l’équilibrage de la durée nécessitent encore du contenu et des sessions de jeu. La coopération, les comptes, l’historique durable et les récompenses exigent une intégration Supabase et une validation avec plusieurs joueurs. La vérification actuelle repose sur un serveur local. Les contrôles sur le déploiement Render restent à effectuer. [Rapport de test](./TEST_REPORT.md) · [Protocole de playtest](./PRODUCT_QUALITY_AUDIT.md#student-playtest-and-owner-feedback) · [Configuration de déploiement](./DEPLOYMENT.md)
