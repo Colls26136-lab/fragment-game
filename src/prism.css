@@ -1,0 +1,151 @@
+.scene-prism { --scene: #211e40; }
+
+.scene-prism img,
+.cover-prism .cover-art {
+  object-position: center 49%;
+}
+
+.gameboard .prism-form {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.prism-form:has(.prism-panel) > label,
+.prism-form:has(.prism-panel) > input {
+  display: none;
+}
+
+.board-prism .prism-panel {
+  min-inline-size: 0;
+  display: grid;
+  padding: clamp(10px, 2vw, 18px);
+  gap: 9px;
+  background: radial-gradient(ellipse at top, #3e3963, #201e39 58%, #172738);
+  color: #f7efff;
+  box-shadow: inset 0 0 0 1px #6b6791;
+}
+
+.board-prism .prism-panel legend {
+  color: #eee2ff;
+  font-size: 17px;
+}
+
+.prism-status {
+  margin: 0;
+  color: #b4f5ee;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.prism-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--prism-columns), minmax(0, 1fr));
+  width: min(100%, 380px);
+  border: 1px solid #787799;
+  border-radius: 9px;
+  background: #211c39;
+  isolation: isolate;
+}
+
+.prism-cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  aspect-ratio: 1;
+  overflow: visible;
+  box-shadow: inset 0 0 0 1px #9086b83c;
+}
+
+.prism-mirror {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border: 0;
+  padding: 0;
+  background: radial-gradient(closest-side, #6a648c, #443a662e);
+  color: #f9efff;
+}
+
+.prism-mirror::before {
+  content: "";
+  inline-size: 72%;
+  block-size: 16%;
+  border: 1px solid #e4d5ff;
+  border-radius: 99px;
+  background: linear-gradient(#e5dbfc, #80739f 55%, #584977);
+  box-shadow: 0 2px 6px #0e0c28;
+  transform: rotate(45deg);
+  transition: transform var(--motion-tap) ease;
+}
+
+.prism-mirror[data-orientation="1"]::before { transform: rotate(-45deg); }
+.prism-mirror:hover:not(:disabled) { background-color: #8e6bbf55; }
+
+.prism-rays {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.prism-rays span {
+  position: absolute;
+  display: block;
+  background: #9efff2;
+  box-shadow: 0 0 7px 1px #44eada;
+}
+
+.ray-e, .ray-w { top: calc(50% - 1px); width: 50%; height: 2px; }
+.ray-e { right: 0; }
+.ray-w { left: 0; }
+.ray-n, .ray-s { left: calc(50% - 1px); width: 2px; height: 50%; }
+.ray-n { top: 0; }
+.ray-s { bottom: 0; }
+
+.prism-source, .prism-crystal, .prism-obstacle {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 60%;
+  aspect-ratio: 1;
+  font-size: clamp(18px, 4vw, 25px);
+}
+
+.prism-source {
+  color: #cefdf7;
+  background: #264756;
+  border: 1px solid #99eee8;
+  border-radius: 50%;
+  line-height: 1;
+}
+
+.prism-crystal { color: #f1d9ff; text-shadow: 0 0 8px #bda1fe; }
+.prism-lit .prism-crystal { color: #b6fff0; text-shadow: 0 0 10px #60f9d7; }
+
+.prism-obstacle {
+  color: #f2dfea;
+  background: #45364b;
+  border: 1px solid #aa8a9f;
+  border-radius: 4px;
+}
+
+.prism-description summary {
+  display: list-item;
+  min-height: 36px;
+  padding-block: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #f0dfef;
+}
+.prism-description ul {
+  padding-inline-start: 20px;
+  margin: 5px 0 0;
+  font-size: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prism-mirror::before { transition: none; }
+}

@@ -1,0 +1,63 @@
+:root {
+  --workshop-art: url("/art/workshop-dark.jpg");
+  --brass: #f4ba78;
+  --bench: #1a2526;
+  --wheel: #f0ddaf;
+  --wheel-ink: #382f25;
+  --motion-tap: 120ms;
+  --motion-reveal: 300ms;
+}
+:root[data-theme="light"] {
+  --workshop-art: url("/art/workshop-light.jpg");
+  --brass: #784b21;
+  --bench: #dfe9de;
+  --wheel: #fff6da;
+}
+.workshop-scene { background: var(--bench) var(--workshop-art) center / cover no-repeat; border-radius: 12px; }
+.button:active, .wheel button:active { transform: translateY(1px); }
+.playing .main-nav { visibility: hidden; }
+.playing .play-panel { width: min(100%, 1120px); margin-inline: auto; padding: 24px clamp(18px,5vw,72px) 64px; }
+.mission-brief { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px,4vw,60px); align-items: center; margin: 14px 0; }
+.workshop-scene { aspect-ratio: 1; }
+.brief-copy h2 { font-size: clamp(38px,5vw,72px); margin-block: 14px; }
+.brief-copy p, .mission-result p { line-height: 1.6; }
+.brief-copy strong { display: block; font-size: 16px; line-height: 1.5; }
+.brief-facts { color: var(--muted); font-size: 13px; }
+.workbench { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: clamp(18px,4vw,54px); align-items: start; }
+.workbench .fragment-list { grid-template-columns: 1fr; margin: 0; gap: 0; }
+.workbench .fragment-list li, :root[data-theme="light"] .workbench .fragment-list li { background: transparent; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 10px 8px; min-height: 0; }
+.workbench .fragment-list p { font-size: 16px; margin: 5px 0 0; }
+.workbench .clue-mark { min-height: 36px; }
+.workbench-form { background: var(--bench); border: 1px solid var(--line); padding: clamp(14px,2vw,24px); border-radius: 8px; margin: 0; }
+.lock-console { grid-column: 1 / -1; margin: 0; padding: 6px 0 12px; border: 0; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; min-inline-size: 0; }
+.lock-console legend { font-weight: 700; margin-bottom: 8px; }
+.wheel { text-align: center; display: grid; justify-items: stretch; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.wheel > span:first-child { font-size: 12px; color: var(--muted); padding-top: 5px; }
+.wheel button { height: 44px; border: 0; color: var(--white); background: transparent; cursor: pointer; font: inherit; font-size: 20px; }
+.wheel button:focus-visible { outline-offset: -4px; }
+.wheel .wheel-digit { font: 500 clamp(32px,4vw,60px)/1.2 Georgia,serif; color: var(--wheel-ink); background: var(--wheel); font-variant-numeric: tabular-nums; }
+.mission-result { display: flex; align-items: center; gap: clamp(12px,3vw,40px); margin: 16px 0 36px; background: var(--bench); border-color: var(--brass); animation: open-case var(--motion-reveal) ease-out both; }
+.mission-result img { width: clamp(70px,17vw,175px); }
+.mission-result h2 { font-size: clamp(32px,4vw,56px); margin: 12px 0; }
+.mission-result button { margin: 4px 14px 0 0; }
+@keyframes open-case { from { opacity: .6; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 740px) {
+  .hero { grid-template-columns: 1fr; gap: 16px; }
+  .hero .assembly { max-width: 540px; width: 100%; aspect-ratio: 2.1; }
+  .hero h1 { font-size: clamp(44px,10vw,68px); }
+  .mission-brief,.workbench { grid-template-columns: 1fr; gap: 12px; }
+  .workshop-scene { aspect-ratio: 2.5; }
+  .workbench .fragment-list li { display: grid; grid-template-columns: 1fr auto; column-gap: 8px; }
+  .workbench .clue-index { grid-column: 1; }
+  .workbench .fragment-list p { grid-column: 1; }
+  .workbench .clue-mark { grid-column: 2; grid-row: 1 / span 2; }
+  .mission-result { align-items: start; flex-direction: column; }
+  .mission-result img { width: 80px; }
+}
+@media (prefers-reduced-motion: reduce) { .mission-result { animation: none; } }
+.review-evidence,.use-stop { background: transparent; border: 0; color: var(--accent-text); cursor: pointer; font: inherit; min-height: 44px; }
+.review-evidence { display: block; padding: 0; text-decoration: underline; }
+.use-stop { grid-column: 1 / -1; justify-self: start; }
+.shelf-rack { grid-column: 1 / -1; display: grid; gap: 6px; margin: 0 0 10px; padding: 12px; border: 1px solid var(--line); }
+.shelf-rack button { cursor: pointer; min-height: 44px; text-align: start; padding-inline: 16px; border: 0; border-bottom: 3px solid var(--brass); background: var(--bench); color: var(--white); font: inherit; }
+.shelf-rack button[aria-pressed="true"] { background: var(--wheel); color: var(--wheel-ink); }

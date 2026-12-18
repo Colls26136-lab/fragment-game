@@ -1,0 +1,159 @@
+.scene-chronos {
+  --scene: #29223e;
+}
+
+.scene-chronos img,
+.cover-chronos .cover-art {
+  object-position: center 48%;
+}
+
+.gameboard .answer-form.chronos-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.chronos-form:has(.chronos-panel) > label,
+.chronos-form:has(.chronos-panel) > input {
+  display: none;
+}
+
+.board-chronos .chronos-panel {
+  min-inline-size: 0;
+  color: #fff4ee;
+  padding: clamp(10px, 2vw, 18px);
+  background:
+    radial-gradient(ellipse at 90% 10%, #614064 0%, transparent 48%),
+    linear-gradient(140deg, #322b48, #201c30 75%);
+  box-shadow: inset 0 0 0 1px #80617a, inset 0 16px 28px #b875a515;
+}
+
+.board-chronos .chronos-panel legend {
+  color: #efc79e;
+  font: 700 13px var(--display);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.chronos-record {
+  margin: 0;
+  font: 700 22px/1.15 var(--display);
+}
+
+.chronos-briefing {
+  margin: 6px 0 15px;
+  color: #e7d9e8;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.chronos-timeline {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chronos-slot {
+  --position: 25px;
+  display: grid;
+  grid-template-columns: var(--position) minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+  position: relative;
+}
+
+.chronos-slot:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  inset: 50% auto -50% calc(var(--position) / 2 - 1px);
+  border-left: 2px dotted #d4a58b;
+  pointer-events: none;
+}
+
+.chronos-position {
+  display: grid;
+  place-items: center;
+  z-index: 1;
+  inline-size: var(--position);
+  block-size: var(--position);
+  border: 1px solid #d6ae87;
+  border-radius: 50%;
+  background: #3b2a43;
+  color: #ffdfbc;
+  font: 700 12px ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.chronos-event {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  padding-inline-end: 3px;
+  gap: 3px;
+  min-height: 46px;
+  border: 1px solid #986f86;
+  border-radius: 7px;
+  background: linear-gradient(105deg, #57415a, #392f47 70%);
+  box-shadow: inset 0 1px #e3b0bb27, 0 3px 8px #15142140;
+}
+
+.chronos-moving .chronos-event {
+  opacity: .72;
+}
+
+.chronos-drop .chronos-event {
+  border-color: #f8ce9a;
+  box-shadow: inset 0 0 0 1px #f8ce9a;
+}
+
+.chronos-handle {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-inline-start: 9px;
+}
+
+.chronos-handle[draggable="true"] { cursor: grab; }
+.chronos-handle[draggable="true"]:active { cursor: grabbing; }
+
+.chronos-glyph {
+  flex: 0 0 1em;
+  color: #ffc29d;
+  font-size: 18px;
+  text-align: center;
+}
+
+.chronos-event-name {
+  align-self: center;
+  overflow-wrap: anywhere;
+  padding-block: 5px;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.chronos-controls {
+  display: flex;
+  align-items: stretch;
+  align-self: center;
+}
+
+.chronos-controls button {
+  inline-size: 44px;
+  min-block-size: 44px;
+  border: none;
+  border-radius: 5px;
+  color: #fff4ee;
+  background: transparent;
+  font-size: 17px;
+}
+
+.chronos-controls button[aria-disabled="true"] { opacity: .45; }
+.chronos-controls button[aria-disabled="false"]:hover { background: #5e4864; }
+
+@media (max-width: 460px) {
+  .chronos-slot { --position: 22px; gap: 6px; }
+  .chronos-handle { padding-inline-start: 6px; gap: 5px; }
+}

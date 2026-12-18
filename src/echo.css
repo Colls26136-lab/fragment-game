@@ -1,0 +1,170 @@
+.scene-echo { --scene: #332749; }
+
+.gameboard .echo-panel {
+  --echo-screen: #251e36;
+  --echo-ink: #f8efe9;
+  --echo-led: #fed376;
+  --pulse-light: #e5c0ff;
+  --pulse-ink: #2e163e;
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 10px;
+  background:
+    radial-gradient(ellipse at 15% 0%, #9f778d26, transparent 63%),
+    #362643;
+  border: 1px solid #8a6492;
+  box-shadow: inset 0 0 0 2px #1c152c, inset 0 0 0 3px #ab7ea72e;
+  padding: clamp(12px, 2vw, 20px);
+  color: var(--echo-ink);
+}
+
+.gameboard .echo-panel legend { padding: 0; margin: 0; }
+
+.echo-player {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  background:
+    linear-gradient(90deg, #44375b33 1px, transparent 1px) 50% 50% / 22px 22px,
+    linear-gradient(0deg, #44375b33 1px, transparent 1px) 50% 50% / 22px 22px,
+    var(--echo-screen);
+  border: 1px solid #9b77a3;
+  border-radius: 7px;
+  box-shadow: inset 0 0 16px #080710;
+}
+
+.echo-recording, .echo-sequence {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--slots), minmax(0, 1fr));
+  gap: clamp(3px, .7vw, 7px);
+}
+
+.echo-slot {
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  min-height: 33px;
+  border-radius: 5px;
+  font: 700 13px var(--display);
+  background: #4a395a;
+  color: #f2e2fd;
+}
+
+.echo-recording .echo-slot { position: relative; padding-block: 0 4px; }
+
+.echo-recording .echo-slot::after {
+  position: absolute;
+  content: "";
+  width: 27%;
+  min-width: 4px;
+  height: 2px;
+  background: currentColor;
+  border-radius: 3px;
+  bottom: 4px;
+}
+
+.echo-recording [data-beat="2"]::after { width: 57%; }
+.echo-panel [data-pulse="a"] { --pulse-light: #e8a6ed; --pulse-ink: #3c164d; }
+.echo-panel [data-pulse="b"] { --pulse-light: #80e3ce; --pulse-ink: #123e39; }
+.echo-panel [data-pulse="c"] { --pulse-light: #ffd277; --pulse-ink: #46300a; }
+.echo-panel [data-pulse="d"] { --pulse-light: #afc7ff; --pulse-ink: #213450; }
+
+.echo-slot[data-pulse]:not([data-pulse=""]) {
+  background: var(--pulse-light);
+  color: var(--pulse-ink);
+  font-size: 16px;
+}
+
+.echo-slot[data-pulse="missing"] {
+  background: #4a395a;
+  color: #fff7e8;
+  outline: 1px dashed #e3b6eb;
+  outline-offset: -2px;
+}
+
+.echo-playback-status {
+  min-height: 2.75em;
+  margin: 0;
+  line-height: 1.4;
+  font-size: 13px;
+}
+
+.echo-actions { display: flex; flex-wrap: wrap; gap: 5px 8px; align-items: center; }
+
+.echo-actions button {
+  min-height: 44px;
+  border: 1px solid #ab8eb8;
+  border-radius: 5px;
+  background: #523961;
+  color: var(--echo-ink);
+  font: 700 12px var(--display);
+  padding-inline: 10px;
+  cursor: pointer;
+}
+
+.echo-actions .echo-play {
+  background: var(--echo-led);
+  border-color: var(--echo-led);
+  color: #392917;
+}
+
+.echo-panel button[aria-disabled="true"] { opacity: .65; cursor: default; }
+.echo-panel button[aria-disabled="false"]:hover, .echo-sound:hover { filter: brightness(1.12); }
+
+.echo-panel .echo-sound {
+  color: var(--echo-ink);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.echo-sound input[type="checkbox"] {
+  margin: 0;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--echo-led);
+}
+
+.echo-sequence-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.echo-edit { justify-content: flex-end; }
+
+.echo-pads {
+  display: flex;
+  gap: clamp(5px, 1vw, 10px);
+}
+
+.echo-pad {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 57px;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 2px;
+  border: 1px solid #09040c;
+  border-radius: 7px;
+  padding: 4px 2px 7px;
+  box-shadow: inset 0 0 0 1px #fff5, inset 0 -4px 0 #3626434f, 0 2px 3px #14102074;
+  background: var(--pulse-light);
+  color: var(--pulse-ink);
+  cursor: pointer;
+}
+
+.echo-pad:active { transform: translateY(1px); box-shadow: inset 0 1px 2px #3c244a60; }
+.echo-pad .echo-glyph { font-size: clamp(18px, 2.4vw, 26px); line-height: 1; }
+.echo-pad-name { font: 700 11px var(--display); line-height: 1.3; overflow-wrap: anywhere; }
+.board-echo .answer-form { grid-template-columns: minmax(0, 1fr); }
+
+@media (prefers-reduced-motion: reduce) {
+  .echo-pad:active { transform: none; }
+}

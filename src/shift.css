@@ -1,0 +1,110 @@
+.scene-shift { --scene:#302648; }
+.board-shift { grid-template-columns:minmax(0,1fr); }
+.board-shift .answer-form { grid-template-columns:minmax(0,1fr); }
+.board-shift .board-notes:has(.fragment-list:empty) { display:none; }
+
+.gameboard .shift-panel {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:7px;
+  padding:clamp(9px,2vw,18px);
+  border:1px solid #8170a4;
+  color:#fff8f1;
+  background:radial-gradient(ellipse at top,#534275,#281d43 68%);
+}
+.shift-panel legend { color:#f7ded1; }
+.shift-edition { font:700 clamp(17px,2.3vw,24px) var(--display); }
+.shift-help { margin:0 0 5px; color:#f3e8ff; font:500 14px/1.45 var(--display); }
+.shift-stage {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  grid-template-areas:"board controls";
+  gap:14px;
+  align-items:start;
+}
+.shift-grid {
+  display:grid;
+  grid-area:board;
+  grid-template-columns:repeat(var(--shift-columns),minmax(0,1fr));
+  gap:4px;
+  width:min(100%,calc(var(--shift-columns) * 64px + 16px));
+  background:#201635;
+  border:1px solid #776397;
+  border-radius:10px;
+  padding:6px;
+}
+.shift-cell {
+  position:relative;
+  display:grid;
+  place-items:center;
+  min-width:0;
+  aspect-ratio:1;
+  border:1px solid #6d5a8b;
+  border-radius:7px;
+  background:#312344;
+  color:#2d2139;
+  font:700 clamp(16px,4vw,22px) var(--display);
+  cursor:pointer;
+}
+.shift-cell[data-target=true] {
+  color:#2d2139;
+  background:linear-gradient(135deg,#f4e6d6,#c6acc9);
+  border-color:#ffecdd;
+  box-shadow:inset 0 1px 0 #ffffff98,inset 0 -3px 0 #48385730;
+}
+.shift-cell.shift-preview { outline:2px dashed #3f275b; outline-offset:-5px; }
+.shift-cell.shift-preview.shift-collision { outline-color:#b5152f; }
+.shift-cell[data-target=false].shift-preview.shift-collision { outline-color:#f7aab4; }
+.board-shift .shift-cell:focus-visible { outline:3px solid #d5ff80; outline-offset:-3px; }
+.shift-controls { display:grid; grid-area:controls; gap:10px; min-width:0; }
+.shift-pieces { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,66px),1fr)); gap:5px; }
+.shift-piece {
+  position:relative;
+  min-height:66px;
+  min-width:0;
+  padding:5px;
+  border:1px solid #9179a7;
+  border-radius:8px;
+  background:#342447;
+  color:#f9edf7;
+  cursor:pointer;
+}
+.shift-piece[aria-pressed=true] { border-color:#fedaac; box-shadow:inset 0 0 0 1px #fedaac; background:#4a365f; }
+.shift-piece-icon { position:absolute; top:8px; left:8px; }
+.shift-piece-icon span {
+  position:absolute;
+  top:calc(var(--piece-row) * 9px);
+  left:calc(var(--piece-column) * 9px);
+  width:9px;
+  height:9px;
+  border:1px solid #39284750;
+  border-radius:2px;
+  background:var(--shift-piece);
+}
+.shift-piece-id { position:absolute; bottom:4px; right:6px; font:700 16px var(--display); }
+.shift-piece[data-piece=A],.shift-cell[data-fill=A] { --shift-piece:#ffbd9c; }
+.shift-piece[data-piece=B],.shift-cell[data-fill=B] { --shift-piece:#d5c2ff; }
+.shift-piece[data-piece=C],.shift-cell[data-fill=C] { --shift-piece:#bce8d5; }
+.shift-piece[data-piece=D],.shift-cell[data-fill=D] { --shift-piece:#fbd191; }
+.shift-cell[data-fill]:not([data-fill=""]) { background:var(--shift-piece); border-color:#fff2dc; }
+.shift-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
+.shift-actions button {
+  min-height:44px;
+  padding:6px;
+  border:1px solid #9277a4;
+  border-radius:7px;
+  background:#493660;
+  color:#fff8f2;
+  cursor:pointer;
+}
+.shift-actions .shift-rotate { grid-column:1/-1; background:#785a90; }
+.shift-actions button:disabled { opacity:.48; cursor:default; }
+.shift-status { margin:0; min-height:22px; color:#f7ddbd; font:700 14px/1.45 var(--display); }
+.shift-status.shift-invalid { color:#ffb6bc; }
+@media (max-width:540px) {
+  .shift-stage { grid-template-columns:minmax(0,1fr); grid-template-areas:"controls" "board"; gap:8px; }
+  .shift-grid { justify-self:center; gap:3px; padding:4px; }
+  .shift-piece { min-height:56px; }
+  .shift-actions { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .shift-actions .shift-rotate { grid-column:auto; }
+}

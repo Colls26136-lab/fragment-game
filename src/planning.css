@@ -1,0 +1,118 @@
+.scene-museum-route { --scene: #34273f; }
+.scene-compile-club { --scene: #242949; }
+
+.gameboard .planning-form { grid-template-columns:minmax(0,1fr); }
+.planning-form > .button { justify-self:stretch; }
+.gameboard .planning-tool {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:10px;
+  padding:14px;
+  color:#f9f5e8;
+}
+.tour-deck {
+  background-color:#34273f;
+  background-image:linear-gradient(#ffffff0e 1px,transparent 1px),linear-gradient(90deg,#ffffff0e 1px,transparent 1px);
+  background-size:20px 20px;
+}
+.program-deck {
+  background:linear-gradient(160deg,#282c50,#17192f 60%);
+}
+.planning-tool .order-board {
+  display:grid;
+  position:relative;
+  gap:5px;
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+.order-board li {
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;
+  gap:9px;
+  min-width:0;
+  min-height:52px;
+  padding:3px 4px 3px 10px;
+  border:1px solid #726284;
+  border-radius:7px;
+  background:#2f2239;
+}
+.program-deck li {
+  background:#1a213b;
+  border-color:#5c6c8c;
+}
+.order-number {
+  color:#d5bbe1;
+  font:700 13px monospace;
+}
+.program-deck .order-number { color:#bcc9ed; }
+.order-caption {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-width:0;
+  font-size:14px;
+  overflow-wrap:anywhere;
+}
+.exhibit-icon,.operation-icon {
+  display:grid;
+  place-items:center;
+  flex:0 0 26px;
+  height:26px;
+  border-radius:5px;
+  font:700 19px var(--display);
+  color:#241d2c;
+}
+.exhibit-painting { background:#ecc6a9; }
+.exhibit-fossil { background:#c8b7e7; }
+.exhibit-telescope { background:#a8d7d0; }
+.operation-icon { background:#b2c5f7; }
+.executed .operation-icon { background:#d0f7a0; }
+.executed { border-color:#99bc75; }
+.order-moves { display:flex; gap:3px; }
+.planning-tool .order-moves button {
+  width:44px;
+  padding:0;
+  border-color:#88799a;
+  background:#493857;
+  color:#fff7e8;
+  font-size:19px;
+}
+.program-deck .order-moves button { border-color:#8190b9; background:#29385a; }
+.planning-tool button:disabled {
+  cursor:default;
+  opacity:.42;
+}
+.planning-tool output {
+  min-width:0;
+  padding:8px 9px;
+  border:1px solid #987ca7;
+  border-radius:6px;
+  background:#221828;
+  color:#f9e9ff;
+  font:700 13px/1.5 var(--display);
+  overflow-wrap:anywhere;
+}
+.program-deck output {
+  background:repeating-linear-gradient(0deg,transparent 0 3px,#d8efb50c 3px 4px),#161e29;
+  border-color:#6f966e;
+  color:#e3ffa9;
+  font:700 15px/1.4 monospace;
+}
+.program-actions {
+  display:grid;
+  grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);
+  gap:6px;
+}
+.planning-tool .program-actions button {
+  border-color:#8190b9;
+  background:#29385a;
+  color:#fff7e8;
+}
+@media(max-width:400px) {
+  .gameboard .planning-tool { padding:9px; }
+  .order-board li { gap:5px; padding-inline-start:6px; }
+  .order-caption { gap:5px; }
+  .exhibit-icon,.operation-icon { flex-basis:21px; height:23px; }
+}

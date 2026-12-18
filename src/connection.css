@@ -1,0 +1,32 @@
+.scene-connection-lost { --scene:#0d3540; }
+.board-connection-lost .circuit-panel {
+  background:radial-gradient(ellipse at 40% 25%,#153934,#0c202a 72%);
+  border:1px solid #418380;
+  color:#ecfff1;
+}
+.board-connection-lost .answer-form > .button { grid-column:1/-1; }
+.circuit-grid {
+  display:grid; grid-template-columns:repeat(var(--columns),minmax(0,1fr)); gap:3px;
+  width:min(100%,390px); margin-inline:auto; padding:5px; border-radius:12px; background:#081a21;
+}
+.circuit-tile {
+  position:relative; display:grid; place-items:center; min-width:0; aspect-ratio:1; color:#e2f9e7;
+  border:1px solid #50827a; border-radius:8px; padding:0; background:#203c3d; --wire:#93b9b1;
+}
+button.circuit-tile:hover { background:#2c5754; }
+.circuit-tile[data-powered="true"] { background:#284c35; --wire:#d1f992; }
+.circuit-blocked { background:repeating-linear-gradient(135deg,#0a1b20 0 4px,#12272b 4px 7px); border-color:#284348; }
+.circuit-source,.circuit-receiver { border-color:#badf9d; }
+.circuit-hub {
+  display:grid; place-items:center; z-index:1; width:34%; aspect-ratio:1; border-radius:50%;
+  border:2px solid var(--wire); color:var(--wire); background:#142a2c; font:700 clamp(12px,3vw,22px)/1 monospace;
+}
+.circuit-line { position:absolute; display:block; background:var(--wire); border-radius:1px; }
+.circuit-line[hidden] { display:none; }
+.port-0,.port-2 { width:5px; height:50%; left:calc(50% - 2.5px); }
+.port-1,.port-3 { width:50%; height:5px; top:calc(50% - 2.5px); }
+.port-0 { top:0; }
+.port-1 { right:0; }
+.port-2 { bottom:0; }
+.port-3 { left:0; }
+.circuit-status { margin:10px 0 0; color:#d6f9d9; text-align:center; font-size:.9rem; }
